@@ -393,11 +393,11 @@ body {
     <div class="release-top">
       <div>
         <div class="version-badge">
-          <span class="live-dot"></span>v1.1.5
+          <span class="live-dot"></span>v2.2.0
         </div>
-        <div class="release-date">2026-11-08</div>
+        <div class="release-date">2026-12-12</div>
       </div>
-      <a class="btn-dl" href="firmware/Pi_pico_ha_control_1.1.5.uf2">
+      <a class="btn-dl" href="firmware/Pi_pico_ha_control_2.2.0_install.uf2">
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
           <path d="M7.5 2v8M7.5 10l-3-3m3 3l3-3M2 13h11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -405,16 +405,16 @@ body {
       </a>
     </div>
     <div class="release-notes">
-      <p>Added meter register lookup table (LUT) — supports float32, uint32, uint16 and ASCII register types. Groundwork for direct energy meter reading on the RS485 bus.</p>
+      <p>Safe over-the-air updates: new firmware is written to a second flash slot and only kept if it starts up correctly — otherwise the gateway goes back to the previous version by itself. <strong>Running v1.x?</strong> Install this version once over USB (steps below); your settings are kept and later updates arrive over the air.</p>
     </div>
     <div class="file-meta">
       <div class="fm-item">
         <span class="fm-label">UF2 file</span>
-        <span class="fm-value">Pi_pico_ha_control_1.1.5.uf2</span>
+        <span class="fm-value">Pi_pico_ha_control_2.2.0_install.uf2</span>
       </div>
       <div class="fm-item">
         <span class="fm-label">Size</span>
-        <span class="fm-value">794 KB</span>
+        <span class="fm-value">1094 KB</span>
       </div>
       <div class="fm-item">
         <span class="fm-label">Board</span>
@@ -429,8 +429,28 @@ body {
 
     <div class="cl-entry open">
       <div class="cl-hdr" onclick="this.closest('.cl-entry').classList.toggle('open')">
-        <span class="cl-ver cl-ver-latest">v1.1.5</span>
+        <span class="cl-ver cl-ver-latest">v2.2.0</span>
         <span class="cl-new">latest</span>
+        <span class="cl-date">2026-12-12</span>
+        <svg class="cl-chev" width="15" height="15" viewBox="0 0 15 15" fill="none">
+          <path d="M5.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="cl-body">
+        <ul>
+          <li>Flash split into two firmware slots (A/B). Updates download into the slot that is not running, so an interrupted download never affects the working firmware.</li>
+          <li>New firmware runs on trial after an update and is only kept once it has started up correctly; otherwise the gateway reverts to the previous version automatically.</li>
+          <li>Firmware Update page shows the running slot, the result of the last update (installed or rolled back) and download progress, and reloads itself after the update reboot.</li>
+          <li>GivTCP is paused during a download and reconnects by itself afterwards.</li>
+          <li>Settings moved to a dedicated flash area; existing IP, WiFi and portal settings are carried over automatically.</li>
+          <li>Devices on v1.x must install this version once over USB — their built-in updater cannot download it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-hdr" onclick="this.closest('.cl-entry').classList.toggle('open')">
+        <span class="cl-ver">v1.1.5</span>
         <span class="cl-date">2026-11-08</span>
         <svg class="cl-chev" width="15" height="15" viewBox="0 0 15 15" fill="none">
           <path d="M5.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -527,15 +547,16 @@ body {
 
   <!-- Manual flash instructions -->
   <div class="install-card">
-    <div class="install-title">Manual flash via USB</div>
-    <div class="install-sub">Use when OTA is not available or as a recovery method.</div>
+    <div class="install-title">Install via USB — required once for devices on v1.x</div>
+    <div class="install-sub">Also for new Picos, or as a recovery method. After this, updates install over the air from the gateway's Firmware Update page.</div>
     <ol class="steps">
-      <li>Download the <span class="pill">.uf2</span> file above.</li>
-      <li>Hold <strong>BOOTSEL</strong> on the Pico while plugging it into a PC. A drive called <span class="pill">RPI-RP2</span> appears.</li>
+      <li>Download <span class="pill">Pi_pico_ha_control_2.2.0_install.uf2</span> using the button above.</li>
+      <li>Unplug the Pico's USB cable from the inverter.</li>
+      <li>Hold <strong>BOOTSEL</strong> on the Pico while plugging it into a PC. A drive called <span class="pill">RP2350</span> appears.</li>
       <li>Copy the <span class="pill">.uf2</span> file onto that drive. The Pico reboots automatically.</li>
       <li>Reconnect the USB cable to the inverter.</li>
     </ol>
-    <p class="ota-note">Your Ethernet IP settings and WiFi portal password are preserved across updates.</p>
+    <p class="ota-note">Your Ethernet IP settings, home WiFi details and portal password are kept. To check the result, join the <span class="pill">INVConfig</span> WiFi and open <span class="pill">http://10.10.100.254/ota</span> — it should show v2.2.0.</p>
   </div>
 
   <!-- OTA API endpoint -->
@@ -546,11 +567,11 @@ body {
         givenergy-usb-gateway/latest.json
 
 {
-  "version": "1.1.5",
-  "date":    "2026-11-08",
-  "notes":   "Meter register LUT",
-  "bin_url": "https://smithmg7.github.io/.../firmware/Pi_pico_ha_control_1.1.5.bin",
-  "size":    406060
+  "version":  "2.2.0",
+  "notes":    "v1.x: one-off USB install needed - see ...",
+  "uf2_url":  "https://raw.githubusercontent.com/.../firmware/Pi_pico_ha_control_2.2.0.uf2",
+  "uf2_size": 1104384,
+  "date":     "2026-12-12"
 }</pre></div>
   </div>
 
